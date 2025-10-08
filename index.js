@@ -5,7 +5,16 @@ const app = express();
 const users = require('./MOCK_DATA.json');
 const fs = require('fs');
 
-app.use(express.urlencoded ({extended :false}));
+// app.use(express.urlencoded ({extended :false})); //middleware to handle urlencoded data 
+app.use((req,res,next) =>{
+    console.log('Middleware 1')
+    next()
+});
+app.use((req,res,next)=>{
+    console.log('Middleware 2')
+    next()
+});
+
 
 
 //below code is not needed as we are using express framework which has inbuilt methods to handle json data 
